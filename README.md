@@ -1,8 +1,8 @@
 # Software Development, Made Easy · সফটওয়্যার শেখা, সহজ করে
 
-140 software topics explained so simply that your grandmother could follow. Each topic has a simple explanation, an everyday example, a real software example and a short code sample in English, then an explanation and an example in Bangla.
+160 software and maths topics explained so simply that your grandmother could follow. Each topic has a simple explanation, an everyday example, a real software example and a short code sample in English, then an explanation and an example in Bangla.
 
-১৪০টি বিষয়, এমন সহজ করে লেখা যে নানি-দাদিও বুঝবেন। প্রতিটা বিষয়ে আছে সহজ ব্যাখ্যা আর রোজকার জীবনের উদাহরণ।
+১৬০টি বিষয়, এমন সহজ করে লেখা যে নানি-দাদিও বুঝবেন। প্রতিটা বিষয়ে আছে সহজ ব্যাখ্যা আর রোজকার জীবনের উদাহরণ।
 
 **Read it on the website:** https://abrarhayatnadim.github.io/research/software-made-easy/
 
@@ -34,6 +34,10 @@ OSI Model, TCP/IP Model, IP Addressing, Subnetting & CIDR, MAC Address & ARP, DN
 
 File System Hierarchy, ls · cd · pwd, cp · mv · rm, mkdir · touch, cat · less · head · tail, Permissions (chmod), Ownership (chown), Users & Groups, grep, find, Pipes & Redirection, Processes (ps · top), kill & Signals, Package Managers, Environment Variables, Bash Scripting, cron Jobs, SSH, curl · ping · netstat, systemd & Services
 
+## [8. Math for Machine Learning · মেশিন লার্নিংয়ের গণিত](docs/08-math-for-ml.md)
+
+Vectors, Dot Product, Matrix Multiplication, Norms, Eigenvectors, SVD, Derivatives, Gradients, Chain Rule, Gradient Descent, Convexity, Probability Distributions, Expected Value, Variance, Central Limit Theorem, Bayes' Theorem, Maximum Likelihood, Softmax, Cross Entropy, KL Divergence
+
 ## For editing
 
 The text lives in `docs/`. Python 3.10+ is enough; nothing to install.
@@ -43,6 +47,6 @@ python3 tools/check.py        # runs every Python, SQL and shell example and com
 python3 tools/build_site.py ../abrarhayatnadim.github.io/research/software-made-easy   # rebuilds the web pages
 ```
 
-The animated stories are in `tools/scenes/`, one file per chapter (chapters 2 to 7; chapter 1 has none), and `tools/anim.js` plays them. A chapter with a scene file gets its animations at the next build.
+The animated stories are in `tools/scenes/`, one file per chapter (chapters 2 to 8; chapter 1 has none), and `tools/anim.js` plays them. A chapter with a scene file gets its animations at the next build.
 
-The topic list follows a roadmap video by CodeCraft Pro. The explanations and examples were written for this project.
+The topic lists of chapters 1 to 7 follow a roadmap video by CodeCraft Pro, and chapter 8 follows the video "20 Math Concepts You Need for ML". The explanations and examples were written for this project.

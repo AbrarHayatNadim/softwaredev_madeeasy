@@ -135,12 +135,14 @@ def main(out):
             body += '  <script src="scenes.js" defer></script>\n  <script src="../anim.js" defer></script>\n'
         (folder / "index.html").write_text(page(f"{html.escape(c['en'])}, made easy", f"{c['en']} in very simple English and Bangla: 20 topics, each with an everyday example.", "../../../", nav, hero, body), encoding="utf-8")
 
+    count = sum(len(c["topics"]) for c in chs)
+    count_bn = str(count).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
     nav = '        <li><a href="#chapters">Chapters</a></li>'
     hero = f"""      <div class="crumbs"><a href="../">Research projects</a> / Software, made easy</div>
       <h1>Software Development, Made Easy</h1>
       <div class="role" lang="bn">সফটওয়্যার শেখা, নানি-দাদিও বুঝবেন এমন সহজ করে</div>
-      <p class="for-en">140 topics every software engineer meets, explained with egg trays, tea shops, lunch boxes and postmen. Each one has a simple explanation, an everyday example, a real software example and a short piece of code.</p>
-      <p class="for-bn" lang="bn">সফটওয়্যার ইঞ্জিনিয়ারদের জানা দরকার এমন ১৪০টি বিষয়, বোঝানো হয়েছে ডিমের ট্রে, চায়ের দোকান, টিফিন বাক্স আর ডাকপিয়ন দিয়ে।</p>
+      <p class="for-en">{count} topics every software engineer and machine learning beginner meets, explained with egg trays, tea shops, lunch boxes and postmen. Each one has a simple explanation, an everyday example, a real software example and a short piece of code.</p>
+      <p class="for-bn" lang="bn">সফটওয়্যার ইঞ্জিনিয়ারদের জানা দরকার এমন {count_bn}টি বিষয়, বোঝানো হয়েছে ডিমের ট্রে, চায়ের দোকান, টিফিন বাক্স আর ডাকপিয়ন দিয়ে।</p>
       {LANG_BAR}"""
     secs = ""
     for c in chs:
@@ -155,19 +157,19 @@ def main(out):
     </section>
 """
     body = f"""  <main class="wrap easy" id="chapters">
-    <div class="qa-tools"><input type="search" id="q" placeholder="Search a topic / বিষয় খুঁজুন" aria-label="Search the 140 topics"></div>
+    <div class="qa-tools"><input type="search" id="q" placeholder="Search a topic / বিষয় খুঁজুন" aria-label="Search the {count} topics"></div>
     <p class="note" id="none" hidden>No topic matches. · <span lang="bn">মিল পাওয়া যায়নি।</span></p>
-{secs}    <p class="note">The topic list follows a roadmap video by CodeCraft Pro. The explanations and examples were written for this project. <a href="{REPO}">Read the same docs on GitHub</a>.</p>
+{secs}    <p class="note">The topic lists of chapters 1 to 7 follow a roadmap video by CodeCraft Pro, and chapter 8 follows the video “20 Math Concepts You Need for ML”. The explanations and examples were written for this project. <a href="{REPO}">Read the same docs on GitHub</a>.</p>
   </main>
 """
-    (out / "index.html").write_text(page("Software Development, Made Easy", "140 software topics explained in very simple English and Bangla with everyday examples.", "../../", nav, hero, body), encoding="utf-8")
+    (out / "index.html").write_text(page("Software Development, Made Easy", f"{count} software and maths topics explained in very simple English and Bangla with everyday examples.", "../../", nav, hero, body), encoding="utf-8")
     for name in ("easy.css", "easy.js", "anim.css", "anim.js"):
         (out / name).write_text((Path(__file__).parent / name).read_text(encoding="utf-8"), encoding="utf-8")
     print("built", len(chs) + 1, "pages in", out)
 
 
 SHORT = {"dsa": "DSA", "system-design": "System Design", "sql": "SQL", "apis": "APIs",
-         "microservices": "Microservices", "computer-networks": "Networks", "linux": "Linux"}
+         "microservices": "Microservices", "computer-networks": "Networks", "linux": "Linux", "math-for-ml": "Math for ML"}
 
 if __name__ == "__main__":
     main(Path(sys.argv[1]))
