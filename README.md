@@ -43,6 +43,6 @@ python3 tools/check.py        # runs every Python, SQL and shell example and com
 python3 tools/build_site.py ../abrarhayatnadim.github.io/research/software-made-easy   # rebuilds the web pages
 ```
 
-The animated stories are in `tools/scenes/`, one file per chapter (chapter 2 so far), and `tools/anim.js` plays them. A chapter with a scene file gets its animations at the next build.
+The animated stories are in `tools/scenes/`, one file per chapter (chapters 2 and 3 so far), and `tools/anim.js` plays them. A chapter with a scene file gets its animations at the next build.
 
 The topic list follows a roadmap video by CodeCraft Pro. The explanations and examples were written for this project.
